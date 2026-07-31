@@ -1,0 +1,13 @@
+services:
+  arxiv-agent:
+    build: .
+    image: arxiv-agent:latest
+    container_name: arxiv-agent
+    env_file:
+      - .env
+    stdin_open: true   # keep STDIN open so `chat` mode can read input()
+    tty: true           # allocate a TTY so Rich renders correctly
+    # Override the command per-run, e.g.:
+    #   docker compose run --rm arxiv-agent search "LoRA finetuning"
+    #   docker compose run --rm arxiv-agent chat
+    command: ["--help"]
